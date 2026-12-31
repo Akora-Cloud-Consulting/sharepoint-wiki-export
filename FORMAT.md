@@ -197,7 +197,7 @@ The reply.
 
 - `Comments` counts the comments and the replies.
 - Threads and replies are in order of comment ID, which is the order they were written in.
-- There is an empty line between the parts. The `Resolved by` line is only there if the thread is resolved now, and the quote only if the comment is about a passage. In the quote, each run of white space is one space.
+- There is an empty line between the parts. The `Resolved by` line is only there if the thread is resolved now. It names the person who wrote the reply that resolved the thread, or the comment's author if the comment itself is marked as resolved. The quote is only there if the comment is about a passage. In the quote, each run of white space is one space.
 - Names, titles and quotes are escaped as the text of a wikilink is.
 - Replies that only resolve or reopen a thread are not shown and not counted.
 - The text of a comment is decoded from HTML entities, `@mention{0}` becomes `@Name` (it stays as it is if the comment does not say who it is), and empty lines at both ends are removed. Then each line is escaped as the text of a wikilink is, white space at its end is removed, and each white space character at its start becomes `&nbsp;`. A backslash also goes before `#`, `+`, `-` or `=` at the start of a line, and between a number at the start and the `.` or `)` after it.

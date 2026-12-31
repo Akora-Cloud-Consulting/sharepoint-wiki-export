@@ -47,7 +47,7 @@ param(
 Set-StrictMode -Version 3
 $ErrorActionPreference = 'Stop'
 
-$ToolVersion = '1.0.0'
+$ToolVersion = '1.0.1'
 $FormatName = 'sharepoint-wiki-export'
 $FormatVersion = 1
 
@@ -948,7 +948,8 @@ function Format-Comments([hashtable] $Page) {
         $number++; $count++
         $anchor = Get-CommentAnchor $thread
         $events = [System.Collections.Generic.List[object]]::new()
-        if ($anchor['resolved']) { $events.Add(@{ Kind = 'resolve'; Name = $anchor['resolved']['name']; At = Format-Utc $anchor['resolved']['at'] }) }
+        # Only its author can mark a comment itself as resolved, so the name stored in the mark is not used.
+        if ($anchor['resolved']) { $events.Add(@{ Kind = 'resolve'; Name = $thread['author']['name']; At = Format-Utc $anchor['resolved']['at'] }) }
         $replies = foreach ($reply in $thread['replies']) {
             $marker = Get-CommentAnchor $reply
             if ($marker['kind'] -in 'resolve', 'reopen') { $events.Add(@{ Kind = $marker['kind']; Name = $reply['author']['name']; At = Format-Utc $reply['createdDate'] }) }

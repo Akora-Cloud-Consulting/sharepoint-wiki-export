@@ -546,6 +546,13 @@ All good
         $export.Manifest['pages'][0]['comments'] | Should -Be 6
         $export.Manifest['pages'][0]['commentsPath'] | Should -Be '_comments/Home.md'
     }
+
+    It 'names the author when a comment is marked resolved on itself, whatever name is stored with it' {
+        $comment = New-FakeComment 1 'Ann' 'Done' @() @{ v = 1; kind = 'page'; resolved = @{ name = 'Someone Else'; at = '2026-03-02T09:00:00Z' } }
+        $export = Invoke-FakeExport (New-FakeWiki @(New-FakePage 1 $Home1 'Home') -Comments @{ 1 = @($comment) }) "$TestDrive/resolved-by"
+        $export.Text['_comments/Home.md'] | Should -BeLike '*Resolved by Ann, 2026-03-02T09:00:00Z*'
+        $export.Text['_comments/Home.md'] | Should -Not -BeLike '*Someone Else*'
+    }
 }
 
 Describe 'A whole export' {
